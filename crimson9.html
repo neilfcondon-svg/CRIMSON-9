@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRIMSON-9 — Simulation</title>
+<style>
+  :root { color-scheme: dark; --red:#ff3030; --dim:#a21d1d; }
+  * { box-sizing: border-box; }
+  body {
+    margin:0; min-height:100vh; background:#080808; color:#f4eeee;
+    font:16px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
+    display:grid; place-items:center; overflow:hidden;
+  }
+  .screen { width:min(920px,94vw); border:2px solid var(--red); padding:clamp(18px,4vw,38px);
+    box-shadow:0 0 30px #a0000040, inset 0 0 28px #a0000018; position:relative; }
+  .tag { color:#ff7777; letter-spacing:.22em; font-size:.78rem; }
+  h1 { color:var(--red); font-size:clamp(2rem,7vw,4.8rem); line-height:1; margin:12px 0; text-shadow:0 0 18px #f00a; }
+  .warning { color:#ff5555; border:1px solid #9b2222; padding:10px 12px; margin:20px 0; background:#290707; }
+  .blink { animation:blink 1s steps(2,start) infinite; }
+  @keyframes blink { to { visibility:hidden; } }
+  .bar { height:14px; border:1px solid #a33; margin:8px 0 18px; background:#160707; }
+  .fill { height:100%; width:0; background:var(--red); box-shadow:0 0 12px #f00; transition:width .35s; }
+  #log { min-height:145px; max-height:32vh; overflow:hidden; color:#ff8b8b; font-size:.9rem; }
+  .fine { color:#aaa; font-size:.78rem; margin-top:22px; }
+  .reveal { display:none; text-align:center; padding:24px 0 10px; }
+  .reveal h2 { color:#83ff9a; font-size:clamp(2rem,7vw,4rem); }
+  button { margin-top:16px; background:#251010; color:#fff; border:1px solid #f55; padding:12px 18px; font:inherit; cursor:pointer; }
+  button:focus-visible { outline:3px solid white; }
+</style>
+</head>
+<body>
+<main class="screen" role="main">
+  <div id="main">
+    <div class="tag">CRIMSON-9 // SECURITY SIMULATION</div>
+    <h1 class="blink">⚠ SYSTEM ALERT ⚠</h1>
+    <div class="warning">UNAUTHORIZED ACCESS DETECTED — SIMULATED ALERT</div>
+    <p>Threat simulation running…</p>
+    <p id="status">Initializing visual effects…</p>
+    <div class="bar"><div class="fill" id="fill"></div></div>
+    <div id="percent">0%</div>
+    <div id="log" aria-live="polite"></div>
+    <p class="fine">VISUAL PRANK ONLY. No files, passwords, accounts, camera, or microphone are accessed. Press ESC at any time to stop.</p>
+  </div>
+  <section class="reveal" id="reveal">
+    <div class="tag">CRIMSON-9 // SIMULATION COMPLETE</div>
+    <h2>JUST A PRANK.</h2>
+    <p>No information was collected, scanned, or uploaded.</p>
+    <p>You’re all good. 😄</p>
+    <button onclick="location.reload()">Run the joke again</button>
+  </section>
+</main>
+<script>
+(() => {
+  const lines = [
+    "[SIM] Establishing imaginary connection…",
+    "[SIM] Scanning fictional documents…",
+    "[SIM] Searching for nonexistent passwords…",
+    "[SIM] Preparing pretend upload…",
+    "[SIM] Uploading absolutely nothing…",
+    "[SIM] Encrypting imaginary toaster…",
+    "[SIM] Almost done with the fake drama…"
+  ];
+  const status = document.getElementById("status");
+  const fill = document.getElementById("fill");
+  const percent = document.getElementById("percent");
+  const log = document.getElementById("log");
+  let progress = 0, line = 0, stopped = false;
+  function stop() {
+    stopped = true;
+    document.getElementById("main").style.display = "none";
+    document.getElementById("reveal").style.display = "block";
+  }
+  document.addEventListener("keydown", e => { if (e.key === "Escape") stop(); });
+  const timer = setInterval(() => {
+    if (stopped) { clearInterval(timer); return; }
+    progress = Math.min(100, progress + 5);
+    fill.style.width = progress + "%";
+    percent.textContent = progress + "%";
+    if (line < lines.length) {
+      const p = document.createElement("div");
+      p.textContent = lines[line++];
+      log.appendChild(p);
+    }
+    status.textContent = progress < 100 ? "Simulated data threat in progress…" : "Simulation finished.";
+    if (progress >= 100) { clearInterval(timer); setTimeout(stop, 1800); }
+  }, 850);
+})();
+</script>
+</body>
+</html>
